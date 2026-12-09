@@ -17,7 +17,7 @@ service cloud.firestore {
     // Solo pueden votar estos nombres (los mismos que "amigos" en index.html)
     function validName(n) {
       return n in ['Ruben','Diego','Chino','Leo','Aitor','Antelo','Gabi','Iago','Kike',
-                   'Ledo','Nion','Richi','Rizos','Samuelyru','Sergio','Loren','Fabian','Izan'];
+                   'Ledo','Nion','Richi','Rizos','Samuelyru','Sergio','Loren','Fabian','Izan','Dario'];
     }
     function signedIn() { return request.auth != null; }
     function owns(n)      { return signedIn() && get(/databases/$(database)/documents/voters/$(n)).data.uid == request.auth.uid; }
